@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>University LMS</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;line-height:1.5;margin:0;background:#f7fafc;color:#1a202c}
+    header{background:#2d3748;color:#fff;padding:16px}
+    main{max-width:960px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+    a.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px}
+    a.btn:hover{background:#1e50c7}
+    footer{margin:32px 0;color:#4a5568;font-size:14px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>University LMS</h1>
+    <p>A minimal static starter for a Learning Management System.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Welcome</h2>
+      <p>This is a simple placeholder page for the University LMS project. It serves as the landing page for the GitHub Pages deployment.</p>
+      <ul>
+        <li>Home</li>
+        <li>Courses</li>
+        <li>Assignments</li>
+        <li>Grades</li>
+      </ul>
+      <p>
+        <a class="btn" href="https://github.com/USERNAME/REPO">View on GitHub</a>
+      </p>
+    </section>
+    <footer>
+      <p>© <span id="year"></span> University LMS</p>
+    </footer>
+  </main>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
