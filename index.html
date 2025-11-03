@@ -1,44 +1,167 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>University LMS</title>
+  <meta name="description" content="University LMS - Learn, Teach, and Manage courses with a modern, responsive interface.">
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;line-height:1.5;margin:0;background:#f7fafc;color:#1a202c}
-    header{background:#2d3748;color:#fff;padding:16px}
-    main{max-width:960px;margin:24px auto;padding:0 16px}
-    .card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-    a.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px}
-    a.btn:hover{background:#1e50c7}
-    footer{margin:32px 0;color:#4a5568;font-size:14px}
+    :root{--bg:#0b1220;--card:#0f172a;--muted:#93a4c7;--text:#e6edff;--brand:#2563eb;--brand-600:#1e50c7;--line:#1f2940}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{color:var(--brand-600)}
+    .site-header{position:sticky;top:0;background:#0b1220cc;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-logo{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center}
+    .brand-title{font-weight:700}
+    .nav-actions{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;font-weight:600;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+    .btn.primary{background:linear-gradient(180deg,#2563eb,#1e50c7);border-color:transparent}
+    .hero{padding:64px 0 32px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+    .hero h1{font-size:clamp(28px,4vw,46px);line-height:1.2;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 22px}
+    .pill{font-size:13px;color:#cde0ff;background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.35);padding:6px 10px;border-radius:999px;margin-right:8px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:18px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .stat{background:rgba(255,255,255,.03);border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}
+    .stat .v{font-size:20px;font-weight:800}
+    .stat .k{color:var(--muted);font-size:12px}
+    section{padding:36px 0}
+    .section-title{font-size:22px;margin:0 0 16px}
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:14px;padding:16px}
+    .card h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .course{display:flex;gap:14px}
+    .course-thumb{width:84px;height:64px;border-radius:10px;flex:0 0 auto;background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+    .course-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:#cbd5e1}
+    .assignment{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+    .tag{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:#cde0ff;background:rgba(255,255,255,.02)}
+    .author{display:flex;align-items:center;gap:14px}
+    .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444)}
+    footer{border-top:1px solid var(--line);padding:24px 0;margin-top:24px;color:var(--muted)}
+    @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.nav{flex-wrap:wrap}.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>University LMS</h1>
-    <p>A minimal static starter for a Learning Management System.</p>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-label="University LMS Logo"></div>
+        <div class="brand-title">University LMS</div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#features">Features</a>
+        <a class="btn" href="#courses">Courses</a>
+        <a class="btn primary" href="https://github.com/Nithinkondabathini/university-lms-system" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="card">
-      <h2>Welcome</h2>
-      <p>This is a simple placeholder page for the University LMS project. It serves as the landing page for the GitHub Pages deployment.</p>
-      <ul>
-        <li>Home</li>
-        <li>Courses</li>
-        <li>Assignments</li>
-        <li>Grades</li>
-      </ul>
-      <p>
-        <a class="btn" href="https://github.com/USERNAME/REPO">View on GitHub</a>
-      </p>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="pill">Modern • Responsive • Fast</span>
+          <span class="pill" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#c7ffea">Built with HTML & CSS</span>
+          <h1>Elevate Learning with a Modern University LMS</h1>
+          <p>Manage courses, assignments, and student progress in a single, elegant interface. A clean starting point for your academic platform.</p>
+          <div>
+            <span class="tag">No frameworks</span>
+            <span class="tag">Accessible</span>
+            <span class="tag">GitHub Pages Ready</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <strong>Quick Stats</strong>
+          <div class="stats">
+            <div class="stat"><div class="v">120+</div><div class="k">Courses</div></div>
+            <div class="stat"><div class="v">4.9</div><div class="k">Rating</div></div>
+            <div class="stat"><div class="v">12k</div><div class="k">Students</div></div>
+          </div>
+        </div>
+      </div>
     </section>
-    <footer>
-      <p>© <span id="year"></span> University LMS</p>
-    </footer>
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <div class="card">University LMS is a lightweight landing experience showcasing key areas of a Learning Management System. It includes feature highlights, sample courses and assignments, and a profile card — all in a responsive layout.</div>
+    </section>
+    <section id="features">
+      <h2 class="section-title">Features</h2>
+      <div class="grid cols-3">
+        <div class="card"><h3>Course Management</h3><p class="muted">Create, organize, and publish course content. Manage modules, media, and enrollment with ease.</p></div>
+        <div class="card"><h3>Assignments</h3><p class="muted">Post assignments, set due dates, and track submissions. Keep grading streamlined.</p></div>
+        <div class="card"><h3>Student Dashboard</h3><p class="muted">A clear overview of upcoming tasks, grades, and course progress for every student.</p></div>
+      </div>
+    </section>
+    <section id="courses">
+      <h2 class="section-title">Sample Courses</h2>
+      <div class="grid cols-3">
+        <div class="card course">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#34d399,#10b981)"></div>
+          <div style="flex:1">
+            <h3>Introduction to Computer Science</h3>
+            <div class="course-meta"><span>12 modules</span><a class="btn" href="#">Preview</a></div>
+          </div>
+        </div>
+        <div class="card course">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#6366f1,#0ea5e9)"></div>
+          <div style="flex:1">
+            <h3>Data Structures &amp; Algorithms</h3>
+            <div class="course-meta"><span>10 modules</span><a class="btn" href="#">Preview</a></div>
+          </div>
+        </div>
+        <div class="card course">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>
+          <div style="flex:1">
+            <h3>Database Systems</h3>
+            <div class="course-meta"><span>8 modules</span><a class="btn" href="#">Preview</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="assignments">
+      <h2 class="section-title">Sample Assignments</h2>
+      <div class="grid cols-2">
+        <div class="card assignment"><div><strong>Programming Assignment 1</strong><div class="muted">Due: Nov 30 • Course: Intro to CS</div></div><span class="tag">Open</span></div>
+        <div class="card assignment"><div><strong>ER Diagram Project</strong><div class="muted">Due: Dec 05 • Course: Database Systems</div></div><span class="tag" style="color:#ffd7d7;border-color:#4b2b2b">Review</span></div>
+        <div class="card assignment"><div><strong>DSA Quiz 2</strong><div class="muted">Due: Dec 12 • Course: DSA</div></div><span class="tag" style="color:#e5ffcf;border-color:#2a4b2b">Scheduled</span></div>
+        <div class="card assignment"><div><strong>Final Project Proposal</strong><div class="muted">Due: Dec 20 • Course: Capstone</div></div><span class="tag">Open</span></div>
+      </div>
+    </section>
+    <section id="author">
+      <h2 class="section-title">Author</h2>
+      <div class="card author">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <strong>Nithin Kondabathini</strong>
+          <div class="muted">Developer • Maintainer</div>
+          <div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn" href="mailto:someone@example.com">Email</a>
+            <a class="btn" href="https://github.com/Nithinkondabathini" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <span>© <span id="year"></span> University LMS. All rights reserved.</span>
+      <span>
+        <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> •
+        <a href="https://github.com/Nithinkondabathini/university-lms-system" target="_blank" rel="noopener">Source</a>
+      </span>
+    </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </footer>
 </body>
 </html>
