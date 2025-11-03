@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>University LMS</title>
-  <meta name="description" content="University LMS - Learn, Teach, and Manage courses with a modern, responsive interface.">
+  <meta name="description" content="University LMS - Learn, Teach, and Manage courses with a modern, responsive interface." />
   <style>
     :root{--bg:#0b1220;--card:#0f172a;--muted:#93a4c7;--text:#e6edff;--brand:#2563eb;--brand-600:#1e50c7;--line:#1f2940}
     *{box-sizing:border-box}
@@ -62,7 +62,7 @@
         <a class="btn" href="#about">About</a>
         <a class="btn" href="#features">Features</a>
         <a class="btn" href="#courses">Courses</a>
-        <a class="btn primary" href="https://github.com/Nithinkondabathini/university-lms-system" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn primary" href="https://github.com/Nithinkondabathini/university-lms-system" rel="noopener" target="_blank">View on GitHub</a>
       </div>
     </div>
   </header>
@@ -71,7 +71,7 @@
       <div class="hero-grid">
         <div>
           <span class="pill">Modern • Responsive • Fast</span>
-          <span class="pill" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#c7ffea">Built with HTML & CSS</span>
+          <span class="pill" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#c7ffea">Built with HTML &amp; CSS</span>
           <h1>Elevate Learning with a Modern University LMS</h1>
           <p>Manage courses, assignments, and student progress in a single, elegant interface. A clean starting point for your academic platform.</p>
           <div>
@@ -81,7 +81,7 @@
           </div>
         </div>
         <div class="hero-card">
-          <strong>Quick Stats</strong>
+          <h3>Quick Stats</h3>
           <div class="stats">
             <div class="stat"><div class="v">120+</div><div class="k">Courses</div></div>
             <div class="stat"><div class="v">4.9</div><div class="k">Rating</div></div>
@@ -97,9 +97,18 @@
     <section id="features">
       <h2 class="section-title">Features</h2>
       <div class="grid cols-3">
-        <div class="card"><h3>Course Management</h3><p class="muted">Create, organize, and publish course content. Manage modules, media, and enrollment with ease.</p></div>
-        <div class="card"><h3>Assignments</h3><p class="muted">Post assignments, set due dates, and track submissions. Keep grading streamlined.</p></div>
-        <div class="card"><h3>Student Dashboard</h3><p class="muted">A clear overview of upcoming tasks, grades, and course progress for every student.</p></div>
+        <div class="card">
+          <h3>Course Management</h3>
+          <p class="muted">Create, organize, and publish course content. Manage modules, media, and enrollment with ease.</p>
+        </div>
+        <div class="card">
+          <h3>Assignments</h3>
+          <p class="muted">Post assignments, set due dates, and track submissions. Keep grading streamlined.</p>
+        </div>
+        <div class="card">
+          <h3>Student Dashboard</h3>
+          <p class="muted">A clear overview of upcoming tasks, grades, and course progress for every student.</p>
+        </div>
       </div>
     </section>
     <section id="courses">
@@ -109,21 +118,21 @@
           <div class="course-thumb" style="background:linear-gradient(135deg,#34d399,#10b981)"></div>
           <div style="flex:1">
             <h3>Introduction to Computer Science</h3>
-            <div class="course-meta"><span>12 modules</span><a class="btn" href="#">Preview</a></div>
+            <div class="course-meta">12 modules <a class="btn" href="#">Preview</a></div>
           </div>
         </div>
         <div class="card course">
           <div class="course-thumb" style="background:linear-gradient(135deg,#6366f1,#0ea5e9)"></div>
           <div style="flex:1">
             <h3>Data Structures &amp; Algorithms</h3>
-            <div class="course-meta"><span>10 modules</span><a class="btn" href="#">Preview</a></div>
+            <div class="course-meta">10 modules <a class="btn" href="#">Preview</a></div>
           </div>
         </div>
         <div class="card course">
           <div class="course-thumb" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>
           <div style="flex:1">
             <h3>Database Systems</h3>
-            <div class="course-meta"><span>8 modules</span><a class="btn" href="#">Preview</a></div>
+            <div class="course-meta">8 modules <a class="btn" href="#">Preview</a></div>
           </div>
         </div>
       </div>
@@ -131,10 +140,10 @@
     <section id="assignments">
       <h2 class="section-title">Sample Assignments</h2>
       <div class="grid cols-2">
-        <div class="card assignment"><div><strong>Programming Assignment 1</strong><div class="muted">Due: Nov 30 • Course: Intro to CS</div></div><span class="tag">Open</span></div>
-        <div class="card assignment"><div><strong>ER Diagram Project</strong><div class="muted">Due: Dec 05 • Course: Database Systems</div></div><span class="tag" style="color:#ffd7d7;border-color:#4b2b2b">Review</span></div>
-        <div class="card assignment"><div><strong>DSA Quiz 2</strong><div class="muted">Due: Dec 12 • Course: DSA</div></div><span class="tag" style="color:#e5ffcf;border-color:#2a4b2b">Scheduled</span></div>
-        <div class="card assignment"><div><strong>Final Project Proposal</strong><div class="muted">Due: Dec 20 • Course: Capstone</div></div><span class="tag">Open</span></div>
+        <div class="card assignment"><div>Programming Assignment 1<div class="muted">Due: Nov 30 • Course: Intro to CS</div></div><span class="tag">Open</span></div>
+        <div class="card assignment"><div>ER Diagram Project<div class="muted">Due: Dec 05 • Course: Database Systems</div></div><span class="tag" style="color:#ffd7d7;border-color:#4b2b2b">Review</span></div>
+        <div class="card assignment"><div>DSA Quiz 2<div class="muted">Due: Dec 12 • Course: DSA</div></div><span class="tag" style="color:#e5ffcf;border-color:#2a4b2b">Scheduled</span></div>
+        <div class="card assignment"><div>Final Project Proposal<div class="muted">Due: Dec 20 • Course: Capstone</div></div><span class="tag">Open</span></div>
       </div>
     </section>
     <section id="author">
@@ -142,7 +151,7 @@
       <div class="card author">
         <div class="avatar" aria-hidden="true"></div>
         <div>
-          <strong>Nithin Kondabathini</strong>
+          <h3>Nithin Kondabathini</h3>
           <div class="muted">Developer • Maintainer</div>
           <div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap">
             <a class="btn" href="mailto:someone@example.com">Email</a>
@@ -157,11 +166,13 @@
     <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
       <span>© <span id="year"></span> University LMS. All rights reserved.</span>
       <span>
-        <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> •
-        <a href="https://github.com/Nithinkondabathini/university-lms-system" target="_blank" rel="noopener">Source</a>
+        <a href="https://pages.github.com/" rel="noopener" target="_blank">GitHub Pages</a> •
+        <a href="https://github.com/Nithinkondabathini/university-lms-system" rel="noopener" target="_blank">Source</a>
       </span>
     </div>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
   </footer>
 </body>
 </html>
